@@ -5,6 +5,7 @@ import { useClampPage } from "@/common/hooks/use-clamp-page";
 import { usePageParam } from "@/common/hooks/use-page-param";
 import { getApiErrorMessage } from "@/common/utils/get-api-error-message";
 import { Button } from "@/components/ui/button";
+import { ChangeWarehouseStatusDialog } from "../components/change-warehouse-status-dialog";
 import { WarehouseFormDialog } from "../components/warehouse-form-dialog";
 import { WarehousesTable } from "../components/warehouses-table";
 import { useWarehousesQuery } from "../hooks/use-warehouses-query";
@@ -15,6 +16,7 @@ const PAGE_SIZE = 10;
 type DialogState =
   | { type: "create" }
   | { type: "edit"; warehouse: WarehouseResponse }
+  | { type: "status"; warehouse: WarehouseResponse }
   | null;
 
 export const WarehousesPage = () => {
@@ -45,6 +47,9 @@ export const WarehousesPage = () => {
         <WarehousesTable
           warehouses={data.data}
           onEdit={(warehouse) => setDialog({ type: "edit", warehouse })}
+          onToggleStatus={(warehouse) =>
+            setDialog({ type: "status", warehouse })
+          }
         />
       )}
 
@@ -62,6 +67,13 @@ export const WarehousesPage = () => {
 
       {dialog?.type === "edit" && (
         <WarehouseFormDialog
+          warehouse={dialog.warehouse}
+          onClose={() => setDialog(null)}
+        />
+      )}
+
+      {dialog?.type === "status" && (
+        <ChangeWarehouseStatusDialog
           warehouse={dialog.warehouse}
           onClose={() => setDialog(null)}
         />

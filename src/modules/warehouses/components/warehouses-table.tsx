@@ -1,4 +1,4 @@
-import { Pencil } from "lucide-react";
+import { Pencil, Power, PowerOff } from "lucide-react";
 
 import { StatusBadge } from "@/common/components/status-badge";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,7 @@ import type { WarehouseResponse } from "../interfaces/warehouse-response.interfa
 interface Props {
   warehouses: WarehouseResponse[];
   onEdit: (warehouse: WarehouseResponse) => void;
+  onToggleStatus: (warehouse: WarehouseResponse) => void;
 }
 
 const formatAddress = (w: WarehouseResponse) =>
@@ -25,7 +26,7 @@ const formatCoordinates = (w: WarehouseResponse) =>
     ? `${w.latitude}, ${w.longitude}`
     : "-";
 
-export const WarehousesTable = ({ warehouses, onEdit }: Props) => {
+export const WarehousesTable = ({ warehouses, onEdit, onToggleStatus }: Props) => {
   return (
     <Table>
       <TableHeader>
@@ -60,14 +61,24 @@ export const WarehousesTable = ({ warehouses, onEdit }: Props) => {
                 <StatusBadge isActive={warehouse.isActive} />
               </TableCell>
               <TableCell className="text-right">
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={`Editar ${warehouse.name}`}
-                  onClick={() => onEdit(warehouse)}
-                >
-                  <Pencil />
-                </Button>
+                <div className="flex justify-end gap-1">
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={`Editar ${warehouse.name}`}
+                    onClick={() => onEdit(warehouse)}
+                  >
+                    <Pencil />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={`${warehouse.isActive ? "Desactivar" : "Activar"} ${warehouse.name}`}
+                    onClick={() => onToggleStatus(warehouse)}
+                  >
+                    {warehouse.isActive ? <PowerOff /> : <Power />}
+                  </Button>
+                </div>
               </TableCell>
             </TableRow>
           ))
