@@ -31,23 +31,10 @@ export const UsersPage = () => {
   const closeDialog = () => setDialog(null);
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-4">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-4">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Users</h1>
-        <div>
-          <Button
-            onClick={() => setDialog({ type: "create" })}
-            className="mr-2"
-          >
-            New user
-          </Button>
-          <Button
-            onClick={() => useAuthStore.getState().logout()}
-            variant="destructive"
-          >
-            Log Out
-          </Button>
-        </div>
+        <Button onClick={() => setDialog({ type: "create" })}>New user</Button>
       </div>
 
       {isPending && <p className="text-muted-foreground">Loading...</p>}
@@ -74,6 +61,6 @@ export const UsersPage = () => {
       {dialog?.type === "status" && (
         <ChangeUserStatusDialog user={dialog.user} onClose={closeDialog} />
       )}
-    </main>
+    </div>
   );
 };
