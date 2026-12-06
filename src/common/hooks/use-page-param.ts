@@ -9,11 +9,14 @@ export const usePageParam = () => {
   const page =
     Number.isInteger(parsed) && parsed >= DEFAULT_PAGE ? parsed : DEFAULT_PAGE;
 
-  const setPage = (next: number) => {
-    setSearchParams((prev) => {
-      prev.set("page", String(Math.max(DEFAULT_PAGE, next)));
-      return prev;
-    });
+  const setPage = (next: number, options?: { replace?: boolean }) => {
+    setSearchParams(
+      (prev) => {
+        prev.set("page", String(Math.max(DEFAULT_PAGE, next)));
+        return prev;
+      },
+      { replace: options?.replace },
+    );
   };
 
   return { page, setPage };

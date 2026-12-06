@@ -1,6 +1,8 @@
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { PaginationControls } from "@/common/components/pagination-controls";
+import { useClampPage } from "@/common/hooks/use-clamp-page";
 import { usePageParam } from "@/common/hooks/use-page-param";
 import { getApiErrorMessage } from "@/common/utils/get-api-error-message";
 import { useAuthStore } from "@/modules/auth/store/auth.store";
@@ -19,14 +21,16 @@ type DialogState =
   | null;
 
 export const UsersPage = () => {
-  const { page } = usePageParam();
+  const { page, setPage } = usePageParam();
   const currentUserUuid = useAuthStore((s) => s.user?.uuid);
   const [dialog, setDialog] = useState<DialogState>(null);
 
-  const { data, isPending, isError, error } = useUsersQuery({
+  const { data, isPending, isError, error, isPlaceholderData } = useUsersQuery({
     page,
     limit: PAGE_SIZE,
   });
+
+  useClampPage(page, data?.meta.totalPages, setPage);
 
   const closeDialog = () => setDialog(null);
 
@@ -49,6 +53,14 @@ export const UsersPage = () => {
           currentUserUuid={currentUserUuid}
           onEdit={(user) => setDialog({ type: "edit", user })}
           onToggleStatus={(user) => setDialog({ type: "status", user })}
+        />
+      )}
+
+      {data && (
+        <PaginationControls
+          meta={data.meta}
+          onPageChange={setPage}
+          disabled={isPlaceholderData}
         />
       )}
 
