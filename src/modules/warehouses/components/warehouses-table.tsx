@@ -1,4 +1,7 @@
+import { Pencil } from "lucide-react";
+
 import { StatusBadge } from "@/common/components/status-badge";
+import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -11,6 +14,7 @@ import type { WarehouseResponse } from "../interfaces/warehouse-response.interfa
 
 interface Props {
   warehouses: WarehouseResponse[];
+  onEdit: (warehouse: WarehouseResponse) => void;
 }
 
 const formatAddress = (w: WarehouseResponse) =>
@@ -21,7 +25,7 @@ const formatCoordinates = (w: WarehouseResponse) =>
     ? `${w.latitude}, ${w.longitude}`
     : "-";
 
-export const WarehousesTable = ({ warehouses }: Props) => {
+export const WarehousesTable = ({ warehouses, onEdit }: Props) => {
   return (
     <Table>
       <TableHeader>
@@ -33,12 +37,13 @@ export const WarehousesTable = ({ warehouses }: Props) => {
           <TableHead>Código postal</TableHead>
           <TableHead>Coordenadas</TableHead>
           <TableHead>Situación</TableHead>
+          <TableHead className="w-24 text-right">Acciones</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {warehouses.length === 0 ? (
           <TableRow>
-            <TableCell colSpan={7} className="text-center text-muted-foreground">
+            <TableCell colSpan={8} className="text-center text-muted-foreground">
               No hay bodegas registradas.
             </TableCell>
           </TableRow>
@@ -53,6 +58,16 @@ export const WarehousesTable = ({ warehouses }: Props) => {
               <TableCell>{formatCoordinates(warehouse)}</TableCell>
               <TableCell>
                 <StatusBadge isActive={warehouse.isActive} />
+              </TableCell>
+              <TableCell className="text-right">
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={`Editar ${warehouse.name}`}
+                  onClick={() => onEdit(warehouse)}
+                >
+                  <Pencil />
+                </Button>
               </TableCell>
             </TableRow>
           ))
