@@ -1,10 +1,9 @@
-import type { ReactNode } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import { FormField as Field } from "@/common/components/form-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -27,21 +26,6 @@ interface Props {
   onSubmit: (values: UserFormValues) => void;
   onCancel: () => void;
 }
-
-interface FieldProps {
-  id: string;
-  label: string;
-  error?: string;
-  children: ReactNode;
-}
-
-const Field = ({ id, label, error, children }: FieldProps) => (
-  <div className="flex flex-col gap-2">
-    <Label htmlFor={id}>{label}</Label>
-    {children}
-    {error && <p className="text-sm text-destructive">{error}</p>}
-  </div>
-);
 
 export const UserForm = ({ user, isPending, onSubmit, onCancel }: Props) => {
   const isEdit = user !== undefined;
