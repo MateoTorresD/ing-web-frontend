@@ -1,5 +1,6 @@
 import { Pencil, UserCheck, UserX } from "lucide-react";
 
+import { StatusBadge } from "@/common/components/status-badge";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -56,15 +57,11 @@ export const UsersTable = ({
               <TableCell>{user.email}</TableCell>
               <TableCell>{getRoleLabel(user.role.name)}</TableCell>
               <TableCell>
-                <span
-                  className={
-                    user.isActive
-                      ? "rounded-md bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary"
-                      : "rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"
-                  }
-                >
-                  {user.isActive ? "Active" : "Inactive"}
-                </span>
+                <StatusBadge
+                  isActive={user.isActive}
+                  activeLabel="Active"
+                  inactiveLabel="Inactive"
+                />
               </TableCell>
               <TableCell className="text-right">
                 <div className="flex justify-end gap-1">
