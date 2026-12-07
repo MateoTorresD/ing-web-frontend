@@ -1,6 +1,6 @@
 import { isAxiosError } from "axios";
 
-const FALLBACK_MESSAGE = "Unexpected error. Try again later.";
+const FALLBACK_MESSAGE = "Error inesperado. Inténtalo de nuevo más tarde.";
 
 export const getApiErrorMessage = (error: unknown): string => {
   if (!isAxiosError<{ message?: string | string[] }>(error)) {
@@ -8,7 +8,7 @@ export const getApiErrorMessage = (error: unknown): string => {
   }
 
   if (!error.response) {
-    return "Failed to connect with server.";
+    return "No se pudo conectar con el servidor.";
   }
 
   const message = error.response.data?.message;

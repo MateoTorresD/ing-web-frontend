@@ -38,8 +38,8 @@ export const LoginPage = () => {
     <main className="flex min-h-svh items-center justify-center p-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>Login</CardTitle>
-          <CardDescription>Login using your user or e-mail.</CardDescription>
+          <CardTitle>Iniciar sesión</CardTitle>
+          <CardDescription>Ingresa con tu usuario o correo electrónico.</CardDescription>
         </CardHeader>
         <CardContent>
           <form
@@ -48,7 +48,7 @@ export const LoginPage = () => {
             noValidate
           >
             <div className="flex flex-col gap-2">
-              <Label htmlFor="identifier">User / E-mail</Label>
+              <Label htmlFor="identifier">Usuario / Correo electrónico</Label>
               <Input
                 id="identifier"
                 autoComplete="username"
@@ -63,7 +63,7 @@ export const LoginPage = () => {
             </div>
 
             <div className="flex flex-col gap-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">Contraseña</Label>
               <Input
                 id="password"
                 type="password"
@@ -79,7 +79,7 @@ export const LoginPage = () => {
             </div>
 
             <Button type="submit" disabled={isPending}>
-              {isPending ? "Loading..." : "Login"}
+              {isPending ? "Cargando..." : "Iniciar sesión"}
             </Button>
           </form>
         </CardContent>
