@@ -5,6 +5,7 @@ import { useClampPage } from "@/common/hooks/use-clamp-page";
 import { usePageParam } from "@/common/hooks/use-page-param";
 import { getApiErrorMessage } from "@/common/utils/get-api-error-message";
 import { Button } from "@/components/ui/button";
+import { ChangeVehicleStatusDialog } from "../components/change-vehicle-status-dialog";
 import { VehicleFormDialog } from "../components/vehicle-form-dialog";
 import { VehiclesTable } from "../components/vehicles-table";
 import { useVehiclesQuery } from "../hooks/use-vehicles-query";
@@ -15,6 +16,7 @@ const PAGE_SIZE = 10;
 type DialogState =
   | { type: "create" }
   | { type: "edit"; vehicle: VehicleResponse }
+  | { type: "status"; vehicle: VehicleResponse }
   | null;
 
 export const VehiclesPage = () => {
@@ -45,6 +47,7 @@ export const VehiclesPage = () => {
         <VehiclesTable
           vehicles={data.data}
           onEdit={(vehicle) => setDialog({ type: "edit", vehicle })}
+          onToggleStatus={(vehicle) => setDialog({ type: "status", vehicle })}
         />
       )}
 
@@ -62,6 +65,13 @@ export const VehiclesPage = () => {
 
       {dialog?.type === "edit" && (
         <VehicleFormDialog
+          vehicle={dialog.vehicle}
+          onClose={() => setDialog(null)}
+        />
+      )}
+
+      {dialog?.type === "status" && (
+        <ChangeVehicleStatusDialog
           vehicle={dialog.vehicle}
           onClose={() => setDialog(null)}
         />

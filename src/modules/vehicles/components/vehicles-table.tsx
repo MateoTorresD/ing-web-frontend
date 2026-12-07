@@ -1,4 +1,4 @@
-import { Pencil } from "lucide-react";
+import { Pencil, Power, PowerOff } from "lucide-react";
 
 import { StatusBadge } from "@/common/components/status-badge";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,7 @@ import type { VehicleResponse } from "../interfaces/vehicle-response.interface";
 interface Props {
   vehicles: VehicleResponse[];
   onEdit: (vehicle: VehicleResponse) => void;
+  onToggleStatus: (vehicle: VehicleResponse) => void;
 }
 
 const formatDriver = ({ driver }: VehicleResponse) => {
@@ -24,7 +25,7 @@ const formatDriver = ({ driver }: VehicleResponse) => {
   return `${firstName} ${lastName}`;
 };
 
-export const VehiclesTable = ({ vehicles, onEdit }: Props) => {
+export const VehiclesTable = ({ vehicles, onEdit, onToggleStatus }: Props) => {
   return (
     <Table>
       <TableHeader>
@@ -59,14 +60,24 @@ export const VehiclesTable = ({ vehicles, onEdit }: Props) => {
                 <StatusBadge isActive={vehicle.isActive} />
               </TableCell>
               <TableCell className="text-right">
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={`Editar ${vehicle.plate}`}
-                  onClick={() => onEdit(vehicle)}
-                >
-                  <Pencil />
-                </Button>
+                <div className="flex justify-end gap-1">
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={`Editar ${vehicle.plate}`}
+                    onClick={() => onEdit(vehicle)}
+                  >
+                    <Pencil />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={`${vehicle.isActive ? "Desactivar" : "Activar"} ${vehicle.plate}`}
+                    onClick={() => onToggleStatus(vehicle)}
+                  >
+                    {vehicle.isActive ? <PowerOff /> : <Power />}
+                  </Button>
+                </div>
               </TableCell>
             </TableRow>
           ))
