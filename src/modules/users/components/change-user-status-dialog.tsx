@@ -28,7 +28,7 @@ export const ChangeUserStatusDialog = ({ user, onClose }: Props) => {
       { uuid: user.uuid, isActive: !user.isActive },
       {
         onSuccess: () => {
-          toast.success(willDeactivate ? "User deactivated" : "User activated");
+          toast.success(willDeactivate ? "Usuario desactivado" : "Usuario activado");
           onClose();
         },
         onError: (error) => toast.error(getApiErrorMessage(error)),
@@ -41,27 +41,27 @@ export const ChangeUserStatusDialog = ({ user, onClose }: Props) => {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {willDeactivate ? "Deactivate user" : "Activate user"}
+            {willDeactivate ? "Desactivar usuario" : "Activar usuario"}
           </AlertDialogTitle>
           <AlertDialogDescription>
             <strong>{user.username}</strong>{" "}
             {willDeactivate
-              ? "will no longer be able to log in. You can activate the account again later."
-              : "will be able to log in again."}
+              ? "ya no podrá iniciar sesión. Puedes activar la cuenta de nuevo más adelante."
+              : "podrá iniciar sesión de nuevo."}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={isPending}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={isPending}>Cancelar</AlertDialogCancel>
           <AlertDialogAction
             variant={willDeactivate ? "destructive" : "default"}
             disabled={isPending}
             onClick={handleConfirm}
           >
             {isPending
-              ? "Saving..."
+              ? "Guardando..."
               : willDeactivate
-                ? "Deactivate"
-                : "Activate"}
+                ? "Desactivar"
+                : "Activar"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

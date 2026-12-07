@@ -29,7 +29,7 @@ export const UserFormDialog = ({ user, onClose }: Props) => {
 
     const options = {
       onSuccess: () => {
-        toast.success(isEdit ? "User updated" : "User created");
+        toast.success(isEdit ? "Usuario actualizado" : "Usuario creado");
         onClose();
       },
       onError: (error: unknown) => toast.error(getApiErrorMessage(error)),
@@ -46,11 +46,11 @@ export const UserFormDialog = ({ user, onClose }: Props) => {
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{isEdit ? "Edit user" : "New user"}</DialogTitle>
+          <DialogTitle>{isEdit ? "Editar usuario" : "Nuevo usuario"}</DialogTitle>
           <DialogDescription>
             {isEdit
-              ? "Update the user's information."
-              : "Fill in the information to create a user."}
+              ? "Actualiza la información del usuario."
+              : "Completa la información para crear un usuario."}
           </DialogDescription>
         </DialogHeader>
         <UserForm
