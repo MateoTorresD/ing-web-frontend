@@ -1,4 +1,4 @@
-import { LogOut, Users, Warehouse } from "lucide-react";
+import { LogOut, Truck, Users, Warehouse } from "lucide-react";
 import { NavLink, useLocation } from "react-router";
 
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,7 @@ import { useAuthStore } from "@/modules/auth/store/auth.store";
 const NAV_ITEMS = [
   { to: "/users", label: "Usuarios", icon: Users },
   { to: "/warehouses", label: "Bodegas", icon: Warehouse },
+  { to: "/vehicles", label: "Vehículos", icon: Truck },
 ];
 
 export const AppSidebar = () => {
