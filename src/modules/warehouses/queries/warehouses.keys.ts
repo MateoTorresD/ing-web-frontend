@@ -5,4 +5,6 @@ export const warehousesKeys = {
   lists: () => [...warehousesKeys.all, "list"] as const,
   list: (params: PaginationParams) =>
     [...warehousesKeys.lists(), params] as const,
+  // Under lists() so any warehouse change that invalidates lists also refreshes it.
+  activeOptions: () => [...warehousesKeys.lists(), "active-options"] as const,
 };
