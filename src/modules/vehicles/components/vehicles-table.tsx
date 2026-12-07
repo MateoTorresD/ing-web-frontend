@@ -1,4 +1,7 @@
+import { Pencil } from "lucide-react";
+
 import { StatusBadge } from "@/common/components/status-badge";
+import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -11,6 +14,7 @@ import type { VehicleResponse } from "../interfaces/vehicle-response.interface";
 
 interface Props {
   vehicles: VehicleResponse[];
+  onEdit: (vehicle: VehicleResponse) => void;
 }
 
 const formatDriver = ({ driver }: VehicleResponse) => {
@@ -20,7 +24,7 @@ const formatDriver = ({ driver }: VehicleResponse) => {
   return `${firstName} ${lastName}`;
 };
 
-export const VehiclesTable = ({ vehicles }: Props) => {
+export const VehiclesTable = ({ vehicles, onEdit }: Props) => {
   return (
     <Table>
       <TableHeader>
@@ -32,12 +36,13 @@ export const VehiclesTable = ({ vehicles }: Props) => {
           <TableHead>Bodega de llegada</TableHead>
           <TableHead>Conductor</TableHead>
           <TableHead>Situación</TableHead>
+          <TableHead className="w-24 text-right">Acciones</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {vehicles.length === 0 ? (
           <TableRow>
-            <TableCell colSpan={7} className="text-center text-muted-foreground">
+            <TableCell colSpan={8} className="text-center text-muted-foreground">
               No hay vehículos registrados.
             </TableCell>
           </TableRow>
@@ -52,6 +57,16 @@ export const VehiclesTable = ({ vehicles }: Props) => {
               <TableCell>{formatDriver(vehicle)}</TableCell>
               <TableCell>
                 <StatusBadge isActive={vehicle.isActive} />
+              </TableCell>
+              <TableCell className="text-right">
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={`Editar ${vehicle.plate}`}
+                  onClick={() => onEdit(vehicle)}
+                >
+                  <Pencil />
+                </Button>
               </TableCell>
             </TableRow>
           ))
