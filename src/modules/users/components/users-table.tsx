@@ -30,21 +30,21 @@ export const UsersTable = ({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>First name</TableHead>
-          <TableHead>Middle name</TableHead>
-          <TableHead>Last name</TableHead>
-          <TableHead>Username</TableHead>
-          <TableHead>E-mail</TableHead>
-          <TableHead>Role</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead className="w-24 text-right">Actions</TableHead>
+          <TableHead>Nombre</TableHead>
+          <TableHead>Segundo nombre</TableHead>
+          <TableHead>Apellido</TableHead>
+          <TableHead>Usuario</TableHead>
+          <TableHead>Correo electrónico</TableHead>
+          <TableHead>Rol</TableHead>
+          <TableHead>Situación</TableHead>
+          <TableHead className="w-24 text-right">Acciones</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {users.length === 0 ? (
           <TableRow>
             <TableCell colSpan={8} className="text-center text-muted-foreground">
-              No users found.
+              No hay usuarios registrados.
             </TableCell>
           </TableRow>
         ) : (
@@ -57,18 +57,14 @@ export const UsersTable = ({
               <TableCell>{user.email}</TableCell>
               <TableCell>{getRoleLabel(user.role.name)}</TableCell>
               <TableCell>
-                <StatusBadge
-                  isActive={user.isActive}
-                  activeLabel="Active"
-                  inactiveLabel="Inactive"
-                />
+                <StatusBadge isActive={user.isActive} />
               </TableCell>
               <TableCell className="text-right">
                 <div className="flex justify-end gap-1">
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    aria-label={`Edit ${user.username}`}
+                    aria-label={`Editar ${user.username}`}
                     onClick={() => onEdit(user)}
                   >
                     <Pencil />
@@ -76,7 +72,7 @@ export const UsersTable = ({
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    aria-label={`${user.isActive ? "Deactivate" : "Activate"} ${user.username}`}
+                    aria-label={`${user.isActive ? "Desactivar" : "Activar"} ${user.username}`}
                     disabled={user.uuid === currentUserUuid}
                     onClick={() => onToggleStatus(user)}
                   >

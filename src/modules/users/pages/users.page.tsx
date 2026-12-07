@@ -37,11 +37,11 @@ export const UsersPage = () => {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Users</h1>
-        <Button onClick={() => setDialog({ type: "create" })}>New user</Button>
+        <h1 className="text-2xl font-semibold">Usuarios</h1>
+        <Button onClick={() => setDialog({ type: "create" })}>Nuevo usuario</Button>
       </div>
 
-      {isPending && <p className="text-muted-foreground">Loading...</p>}
+      {isPending && <p className="text-muted-foreground">Cargando...</p>}
 
       {isError && (
         <p className="text-destructive">{getApiErrorMessage(error)}</p>

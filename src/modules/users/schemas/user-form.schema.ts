@@ -3,29 +3,29 @@ import { z } from "zod";
 const USERNAME_REGEX = /^[a-zA-Z0-9._-]{3,30}$/;
 
 const sharedShape = {
-  firstName: z.string().trim().min(1, "First name is required").max(100),
+  firstName: z.string().trim().min(1, "El nombre es obligatorio").max(100),
   middleName: z.string().trim().max(100).optional(),
-  lastName: z.string().trim().min(1, "Last name is required").max(100),
+  lastName: z.string().trim().min(1, "El apellido es obligatorio").max(100),
   username: z
     .string()
     .regex(
       USERNAME_REGEX,
-      "3-30 characters: letters, numbers, dot, underscore or hyphen",
+      "De 3 a 30 caracteres: letras, números, punto, guion bajo o guion",
     ),
   email: z
     .string()
     .trim()
-    .pipe(z.email("Invalid e-mail"))
+    .pipe(z.email("Correo electrónico inválido"))
     .pipe(z.string().max(255)),
-  roleUuid: z.uuid("Select a role"),
+  roleUuid: z.uuid("Selecciona un rol"),
 };
 
 export const createUserFormSchema = z.object({
   ...sharedShape,
   password: z
     .string()
-    .min(8, "Password must be at least 8 characters")
-    .max(128, "Password must be at most 128 characters"),
+    .min(8, "La contraseña debe tener al menos 8 caracteres")
+    .max(128, "La contraseña debe tener como máximo 128 caracteres"),
 });
 
 // Password is not editable (the backend omits it in UpdateUserDto); the field

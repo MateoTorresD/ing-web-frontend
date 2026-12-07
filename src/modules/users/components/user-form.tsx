@@ -61,7 +61,7 @@ export const UserForm = ({ user, isPending, onSubmit, onCancel }: Props) => {
     >
       <Field
         id="firstName"
-        label="First name"
+        label="Nombre"
         error={errors.firstName?.message}
       >
         <Input
@@ -73,7 +73,7 @@ export const UserForm = ({ user, isPending, onSubmit, onCancel }: Props) => {
 
       <Field
         id="middleName"
-        label="Middle name (optional)"
+        label="Segundo nombre (opcional)"
         error={errors.middleName?.message}
       >
         <Input
@@ -83,7 +83,7 @@ export const UserForm = ({ user, isPending, onSubmit, onCancel }: Props) => {
         />
       </Field>
 
-      <Field id="lastName" label="Last name" error={errors.lastName?.message}>
+      <Field id="lastName" label="Apellido" error={errors.lastName?.message}>
         <Input
           id="lastName"
           aria-invalid={!!errors.lastName}
@@ -91,7 +91,7 @@ export const UserForm = ({ user, isPending, onSubmit, onCancel }: Props) => {
         />
       </Field>
 
-      <Field id="username" label="Username" error={errors.username?.message}>
+      <Field id="username" label="Usuario" error={errors.username?.message}>
         <Input
           id="username"
           autoComplete="off"
@@ -100,7 +100,7 @@ export const UserForm = ({ user, isPending, onSubmit, onCancel }: Props) => {
         />
       </Field>
 
-      <Field id="email" label="E-mail" error={errors.email?.message}>
+      <Field id="email" label="Correo electrónico" error={errors.email?.message}>
         <Input
           id="email"
           type="email"
@@ -110,7 +110,7 @@ export const UserForm = ({ user, isPending, onSubmit, onCancel }: Props) => {
         />
       </Field>
 
-      <Field id="roleUuid" label="Role" error={errors.roleUuid?.message}>
+      <Field id="roleUuid" label="Rol" error={errors.roleUuid?.message}>
         <Controller
           name="roleUuid"
           control={control}
@@ -131,7 +131,7 @@ export const UserForm = ({ user, isPending, onSubmit, onCancel }: Props) => {
               >
                 <SelectValue
                   placeholder={
-                    isLoadingRoles ? "Loading roles..." : "Select a role"
+                    isLoadingRoles ? "Cargando roles..." : "Selecciona un rol"
                   }
                 />
               </SelectTrigger>
@@ -146,12 +146,12 @@ export const UserForm = ({ user, isPending, onSubmit, onCancel }: Props) => {
           )}
         />
         {isRolesError && (
-          <p className="text-sm text-destructive">Failed to load roles.</p>
+          <p className="text-sm text-destructive">No se pudieron cargar los roles.</p>
         )}
       </Field>
 
       {!isEdit && (
-        <Field id="password" label="Password" error={errors.password?.message}>
+        <Field id="password" label="Contraseña" error={errors.password?.message}>
           <Input
             id="password"
             type="password"
@@ -164,10 +164,10 @@ export const UserForm = ({ user, isPending, onSubmit, onCancel }: Props) => {
 
       <div className="flex justify-end gap-2">
         <Button type="button" variant="outline" onClick={onCancel}>
-          Cancel
+          Cancelar
         </Button>
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Saving..." : "Save"}
+          {isPending ? "Guardando..." : "Guardar"}
         </Button>
       </div>
     </form>
