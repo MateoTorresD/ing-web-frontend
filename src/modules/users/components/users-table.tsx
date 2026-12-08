@@ -36,14 +36,17 @@ export const UsersTable = ({
           <TableHead>Usuario</TableHead>
           <TableHead>Correo electrónico</TableHead>
           <TableHead>Rol</TableHead>
-          <TableHead>Situación</TableHead>
+          <TableHead>Status</TableHead>
           <TableHead className="w-24 text-right">Acciones</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {users.length === 0 ? (
           <TableRow>
-            <TableCell colSpan={8} className="text-center text-muted-foreground">
+            <TableCell
+              colSpan={8}
+              className="text-center text-muted-foreground"
+            >
               No hay usuarios registrados.
             </TableCell>
           </TableRow>
