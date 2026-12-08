@@ -9,6 +9,7 @@ import { RoleName } from "./modules/roles/enums/role-name.enum";
 import { VehiclesPage } from "./modules/vehicles/pages/vehicles.page";
 import { WarehousesPage } from "./modules/warehouses/pages/warehouses.page";
 import { OrdersImportPage } from "./modules/orders/pages/orders-import.page";
+import { MyRoutePage } from "./modules/plans/pages/my-route.page";
 import { PlanDetailPage } from "./modules/plans/pages/plan-detail.page";
 import { PlansPage } from "./modules/plans/pages/plans.page";
 import { OrdersPage } from "./modules/orders/pages/orders.page";
@@ -38,6 +39,17 @@ export const appRouter = createBrowserRouter([
       { path: "/plans", element: <PlansPage /> },
       { path: "/plans/:uuid", element: <PlanDetailPage /> },
     ],
+  },
+  {
+    // Driver routes: only drivers.
+    element: (
+      <AuthenticatedRoute>
+        <RoleRoute roles={[RoleName.DRIVER]}>
+          <AdminLayout />
+        </RoleRoute>
+      </AuthenticatedRoute>
+    ),
+    children: [{ path: "/my-route", element: <MyRoutePage /> }],
   },
   {
     // Administration routes: only administrators.
