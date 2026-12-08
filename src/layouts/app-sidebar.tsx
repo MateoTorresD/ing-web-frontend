@@ -1,4 +1,4 @@
-import { LogOut, Package, Truck, Users, Warehouse } from "lucide-react";
+import { LogOut, Package, Route, Truck, Users, Warehouse } from "lucide-react";
 import { NavLink, useLocation } from "react-router";
 
 import { Button } from "@/components/ui/button";
@@ -21,7 +21,10 @@ const NAV_GROUPS = [
   {
     label: "Operación",
     roles: [RoleName.ADMIN, RoleName.PLANNER],
-    items: [{ to: "/orders", label: "Pedidos", icon: Package }],
+    items: [
+      { to: "/orders", label: "Pedidos", icon: Package },
+      { to: "/plans", label: "Planes", icon: Route },
+    ],
   },
   {
     label: "Administración",
