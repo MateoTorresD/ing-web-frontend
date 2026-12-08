@@ -9,6 +9,7 @@ export const HomeRedirect = () => {
 
   if (role === RoleName.ADMIN) return <Navigate to="/users" replace />;
   if (role === RoleName.PLANNER) return <Navigate to="/orders" replace />;
+  if (role === RoleName.DRIVER) return <Navigate to="/my-route" replace />;
 
   return <NoAccessPage />;
 };
