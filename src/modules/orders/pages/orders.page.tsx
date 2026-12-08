@@ -1,9 +1,10 @@
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 
 import { PaginationControls } from "@/common/components/pagination-controls";
 import { useClampPage } from "@/common/hooks/use-clamp-page";
 import { usePageParam } from "@/common/hooks/use-page-param";
 import { getApiErrorMessage } from "@/common/utils/get-api-error-message";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -62,7 +63,10 @@ export const OrdersPage = () => {
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-4">
-      <h1 className="text-2xl font-semibold">Pedidos</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-semibold">Pedidos</h1>
+        <Button render={<Link to="/orders/import" />}>Importar Excel</Button>
+      </div>
 
       <div className="flex flex-wrap items-end gap-4">
         <div className="flex flex-col gap-2">

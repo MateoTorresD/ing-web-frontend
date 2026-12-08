@@ -8,6 +8,7 @@ import { LoginPage } from "./modules/auth/pages/login.page";
 import { RoleName } from "./modules/roles/enums/role-name.enum";
 import { VehiclesPage } from "./modules/vehicles/pages/vehicles.page";
 import { WarehousesPage } from "./modules/warehouses/pages/warehouses.page";
+import { OrdersImportPage } from "./modules/orders/pages/orders-import.page";
 import { OrdersPage } from "./modules/orders/pages/orders.page";
 import { UsersPage } from "./modules/users/pages/users.page";
 
@@ -29,7 +30,10 @@ export const appRouter = createBrowserRouter([
         </RoleRoute>
       </AuthenticatedRoute>
     ),
-    children: [{ path: "/orders", element: <OrdersPage /> }],
+    children: [
+      { path: "/orders", element: <OrdersPage /> },
+      { path: "/orders/import", element: <OrdersImportPage /> },
+    ],
   },
   {
     // Administration routes: only administrators.
