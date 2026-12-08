@@ -26,7 +26,11 @@ const formatCoordinates = (w: WarehouseResponse) =>
     ? `${w.latitude}, ${w.longitude}`
     : "-";
 
-export const WarehousesTable = ({ warehouses, onEdit, onToggleStatus }: Props) => {
+export const WarehousesTable = ({
+  warehouses,
+  onEdit,
+  onToggleStatus,
+}: Props) => {
   return (
     <Table>
       <TableHeader>
@@ -37,14 +41,17 @@ export const WarehousesTable = ({ warehouses, onEdit, onToggleStatus }: Props) =
           <TableHead>Estado</TableHead>
           <TableHead>Código postal</TableHead>
           <TableHead>Coordenadas</TableHead>
-          <TableHead>Situación</TableHead>
+          <TableHead>Status</TableHead>
           <TableHead className="w-24 text-right">Acciones</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {warehouses.length === 0 ? (
           <TableRow>
-            <TableCell colSpan={8} className="text-center text-muted-foreground">
+            <TableCell
+              colSpan={8}
+              className="text-center text-muted-foreground"
+            >
               No hay bodegas registradas.
             </TableCell>
           </TableRow>
