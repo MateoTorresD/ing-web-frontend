@@ -1,0 +1,118 @@
+import { useSearchParams } from "react-router";
+
+import { PaginationControls } from "@/common/components/pagination-controls";
+import { useClampPage } from "@/common/hooks/use-clamp-page";
+import { usePageParam } from "@/common/hooks/use-page-param";
+import { getApiErrorMessage } from "@/common/utils/get-api-error-message";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { OrdersTable } from "../components/orders-table";
+import { GeocodingStatus } from "../enums/geocoding-status.enum";
+import { useOrdersQuery } from "../hooks/use-orders-query";
+
+const PAGE_SIZE = 10;
+const ALL = "ALL";
+
+const STATUS_OPTIONS = [
+  { value: ALL, label: "Todas" },
+  { value: GeocodingStatus.PENDING, label: "Pendiente" },
+  { value: GeocodingStatus.OK, label: "Ubicado" },
+  { value: GeocodingStatus.FAILED, label: "No encontrado" },
+];
+
+const isGeocodingStatus = (value: string | null): value is GeocodingStatus =>
+  Object.values(GeocodingStatus).includes(value as GeocodingStatus);
+
+export const OrdersPage = () => {
+  const { page, setPage } = usePageParam();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Filters live in the URL so the view can be shared and survives a reload.
+  const deliveryDate = searchParams.get("deliveryDate") ?? "";
+  const statusParam = searchParams.get("geocodingStatus");
+  const geocodingStatus = isGeocodingStatus(statusParam)
+    ? statusParam
+    : undefined;
+
+  const setFilter = (key: string, value: string) => {
+    setSearchParams((prev) => {
+      if (value) prev.set(key, value);
+      else prev.delete(key);
+      prev.set("page", "1");
+      return prev;
+    });
+  };
+
+  const { data, isPending, isError, error, isPlaceholderData } =
+    useOrdersQuery({
+      page,
+      limit: PAGE_SIZE,
+      deliveryDate: deliveryDate || undefined,
+      geocodingStatus,
+    });
+
+  useClampPage(page, data?.meta.totalPages, setPage);
+
+  return (
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-4">
+      <h1 className="text-2xl font-semibold">Pedidos</h1>
+
+      <div className="flex flex-wrap items-end gap-4">
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="deliveryDate">Fecha de entrega</Label>
+          <Input
+            id="deliveryDate"
+            type="date"
+            value={deliveryDate}
+            onChange={(event) => setFilter("deliveryDate", event.target.value)}
+          />
+        </div>
+
+        <div className="flex w-48 flex-col gap-2">
+          <Label htmlFor="geocodingStatus">Ubicación</Label>
+          <Select
+            items={STATUS_OPTIONS}
+            value={geocodingStatus ?? ALL}
+            onValueChange={(next) =>
+              setFilter("geocodingStatus", next && next !== ALL ? next : "")
+            }
+          >
+            <SelectTrigger id="geocodingStatus" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {STATUS_OPTIONS.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      {isPending && <p className="text-muted-foreground">Cargando...</p>}
+
+      {isError && (
+        <p className="text-destructive">{getApiErrorMessage(error)}</p>
+      )}
+
+      {data && <OrdersTable orders={data.data} />}
+
+      {data && (
+        <PaginationControls
+          meta={data.meta}
+          onPageChange={setPage}
+          disabled={isPlaceholderData}
+        />
+      )}
+    </div>
+  );
+};
