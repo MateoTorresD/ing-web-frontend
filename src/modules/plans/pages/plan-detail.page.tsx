@@ -2,12 +2,14 @@ import { Link, useParams } from "react-router";
 
 import { getApiErrorMessage } from "@/common/utils/get-api-error-message";
 import { Button } from "@/components/ui/button";
+import { PlanMap } from "../components/plan-map";
 import { PlanRouteCard } from "../components/plan-route-card";
 import { PlanStatusBadge } from "../components/plan-status-badge";
 import { UnassignedOrdersTable } from "../components/unassigned-orders-table";
 import { PlanStatus } from "../enums/plan-status.enum";
 import { usePlanQuery } from "../hooks/use-plan-query";
 import { isPlanActive } from "../utils/is-plan-active";
+import { getRouteColor } from "../utils/route-colors";
 
 export const PlanDetailPage = () => {
   const { uuid = "" } = useParams();
@@ -64,8 +66,13 @@ export const PlanDetailPage = () => {
                   Ningún pedido pudo asignarse a un vehículo.
                 </p>
               )}
-              {plan.routes.map((route) => (
-                <PlanRouteCard key={route.uuid} route={route} />
+              {plan.routes.length > 0 && <PlanMap routes={plan.routes} />}
+              {plan.routes.map((route, index) => (
+                <PlanRouteCard
+                  key={route.uuid}
+                  route={route}
+                  color={getRouteColor(index)}
+                />
               ))}
               {plan.unassignedOrders.length > 0 && (
                 <UnassignedOrdersTable orders={plan.unassignedOrders} />

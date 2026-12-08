@@ -17,15 +17,20 @@ import type { PlanRouteResponse } from "../interfaces/plan-response.interface";
 
 interface Props {
   route: PlanRouteResponse;
+  color: string;
 }
 
-export const PlanRouteCard = ({ route }: Props) => {
+export const PlanRouteCard = ({ route, color }: Props) => {
   const { vehicle } = route;
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>
+        <CardTitle className="flex items-center gap-2">
+          <span
+            className="size-3 rounded-full"
+            style={{ backgroundColor: color }}
+          />
           {vehicle.plate} · {vehicle.name}
         </CardTitle>
         <CardDescription>
