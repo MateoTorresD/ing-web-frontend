@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { toast } from "sonner";
 
@@ -15,12 +16,20 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { ChangeOrderStatusDialog } from "../components/change-order-status-dialog";
+import { OrderFormDialog } from "../components/order-form-dialog";
 import { OrdersTable } from "../components/orders-table";
 import { GeocodingStatus } from "../enums/geocoding-status.enum";
 import { useGeocodeOrdersMutation } from "../hooks/use-geocode-orders-mutation";
 import { useOrdersQuery } from "../hooks/use-orders-query";
+import type { OrderResponse } from "../interfaces/order-response.interface";
 
 const PAGE_SIZE = 10;
+
+type DialogState =
+  | { type: "edit"; order: OrderResponse }
+  | { type: "status"; order: OrderResponse }
+  | null;
 const ALL = "ALL";
 
 const STATUS_OPTIONS = [
@@ -36,6 +45,7 @@ const isGeocodingStatus = (value: string | null): value is GeocodingStatus =>
 export const OrdersPage = () => {
   const { page, setPage } = usePageParam();
   const [searchParams, setSearchParams] = useSearchParams();
+  const [dialog, setDialog] = useState<DialogState>(null);
 
   // Filters live in the URL so the view can be shared and survives a reload.
   const deliveryDate = searchParams.get("deliveryDate") ?? "";
@@ -53,13 +63,14 @@ export const OrdersPage = () => {
     });
   };
 
-  const { data, isPending, isError, error, isPlaceholderData } =
-    useOrdersQuery({
+  const { data, isPending, isError, error, isPlaceholderData } = useOrdersQuery(
+    {
       page,
       limit: PAGE_SIZE,
       deliveryDate: deliveryDate || undefined,
       geocodingStatus,
-    });
+    },
+  );
 
   useClampPage(page, data?.meta.totalPages, setPage);
 
@@ -143,13 +154,30 @@ export const OrdersPage = () => {
         <p className="text-destructive">{getApiErrorMessage(error)}</p>
       )}
 
-      {data && <OrdersTable orders={data.data} />}
+      {data && (
+        <OrdersTable
+          orders={data.data}
+          onEdit={(order) => setDialog({ type: "edit", order })}
+          onToggleStatus={(order) => setDialog({ type: "status", order })}
+        />
+      )}
 
       {data && (
         <PaginationControls
           meta={data.meta}
           onPageChange={setPage}
           disabled={isPlaceholderData}
+        />
+      )}
+
+      {dialog?.type === "edit" && (
+        <OrderFormDialog order={dialog.order} onClose={() => setDialog(null)} />
+      )}
+
+      {dialog?.type === "status" && (
+        <ChangeOrderStatusDialog
+          order={dialog.order}
+          onClose={() => setDialog(null)}
         />
       )}
     </div>
