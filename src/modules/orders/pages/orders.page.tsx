@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from "react-router";
+import { toast } from "sonner";
 
 import { PaginationControls } from "@/common/components/pagination-controls";
 import { useClampPage } from "@/common/hooks/use-clamp-page";
@@ -16,6 +17,7 @@ import {
 } from "@/components/ui/select";
 import { OrdersTable } from "../components/orders-table";
 import { GeocodingStatus } from "../enums/geocoding-status.enum";
+import { useGeocodeOrdersMutation } from "../hooks/use-geocode-orders-mutation";
 import { useOrdersQuery } from "../hooks/use-orders-query";
 
 const PAGE_SIZE = 10;
@@ -61,11 +63,44 @@ export const OrdersPage = () => {
 
   useClampPage(page, data?.meta.totalPages, setPage);
 
+  const { mutate: geocodeOrders, isPending: isGeocoding } =
+    useGeocodeOrdersMutation();
+
+  const handleGeocode = () => {
+    geocodeOrders(deliveryDate || undefined, {
+      onSuccess: (result) => {
+        if (result.processed === 0 && !result.stoppedByProviderError) {
+          toast.info("No hay pedidos pendientes de ubicar");
+          return;
+        }
+
+        const summary = `${result.ok} ubicados, ${result.failed} no encontrados`;
+        if (result.stoppedByProviderError) {
+          toast.warning(
+            `${summary}. Google dejó de responder (cuota o clave): quedan ${result.remaining} pendientes, inténtalo más tarde.`,
+          );
+        } else {
+          toast.success(summary);
+        }
+      },
+      onError: (error) => toast.error(getApiErrorMessage(error)),
+    });
+  };
+
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-4">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Pedidos</h1>
-        <Button render={<Link to="/orders/import" />}>Importar Excel</Button>
+        <div className="flex gap-2">
+          <Button
+            variant="outline"
+            onClick={handleGeocode}
+            disabled={isGeocoding}
+          >
+            {isGeocoding ? "Ubicando..." : "Ubicar pendientes"}
+          </Button>
+          <Button render={<Link to="/orders/import" />}>Importar Excel</Button>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-end gap-4">
