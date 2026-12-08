@@ -1,4 +1,4 @@
-import { LogOut, Truck, Users, Warehouse } from "lucide-react";
+import { LogOut, Package, Truck, Users, Warehouse } from "lucide-react";
 import { NavLink, useLocation } from "react-router";
 
 import { Button } from "@/components/ui/button";
@@ -15,11 +15,23 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { useAuthStore } from "@/modules/auth/store/auth.store";
+import { RoleName } from "@/modules/roles/enums/role-name.enum";
 
-const NAV_ITEMS = [
-  { to: "/users", label: "Usuarios", icon: Users },
-  { to: "/warehouses", label: "Bodegas", icon: Warehouse },
-  { to: "/vehicles", label: "Vehículos", icon: Truck },
+const NAV_GROUPS = [
+  {
+    label: "Operación",
+    roles: [RoleName.ADMIN, RoleName.PLANNER],
+    items: [{ to: "/orders", label: "Pedidos", icon: Package }],
+  },
+  {
+    label: "Administración",
+    roles: [RoleName.ADMIN],
+    items: [
+      { to: "/users", label: "Usuarios", icon: Users },
+      { to: "/warehouses", label: "Bodegas", icon: Warehouse },
+      { to: "/vehicles", label: "Vehículos", icon: Truck },
+    ],
+  },
 ];
 
 export const AppSidebar = () => {
@@ -33,24 +45,28 @@ export const AppSidebar = () => {
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Administración</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
-                <SidebarMenuItem key={to}>
-                  <SidebarMenuButton
-                    render={<NavLink to={to} />}
-                    isActive={pathname.startsWith(to)}
-                  >
-                    <Icon />
-                    <span>{label}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {NAV_GROUPS.filter(
+          (group) => user && group.roles.includes(user.role.name),
+        ).map((group) => (
+          <SidebarGroup key={group.label}>
+            <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {group.items.map(({ to, label, icon: Icon }) => (
+                  <SidebarMenuItem key={to}>
+                    <SidebarMenuButton
+                      render={<NavLink to={to} />}
+                      isActive={pathname.startsWith(to)}
+                    >
+                      <Icon />
+                      <span>{label}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
       </SidebarContent>
 
       <SidebarFooter className="gap-2 p-4">
